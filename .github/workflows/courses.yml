@@ -1,24 +1,41 @@
 name: Course checks
 on:
   pull_request:
-    paths: ["courses/**", "tools/**", "tests/**", ".github/workflows/courses.yml"]
+    paths: ["courses/**", "templates/**", "tools/**", "tests/**", "course-config.json",
+            "requirements-dev.txt", ".github/workflows/courses.yml"]
   push:
     branches: [main]
-    paths: ["courses/**", "tools/**", "tests/**"]
+    paths: ["courses/**", "templates/**", "tools/**", "tests/**", "course-config.json", "requirements-dev.txt"]
 permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Free GitHub-hosted runners. Linux and Windows both run the tests and every notebook
+    # from a clean environment; Colab itself can't run here, so it stays untested by CI.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests
-      - run: python tools/check_courses.py
-      - name: Run the template notebook
+      - name: Structure checks before anything is installed
+        run: python tools/check_courses.py
+      - name: Install notebook packages into the clean runner
         run: |
-          pip install -r courses/_template/requirements.txt
-          python tools/check_courses.py --run --only _template
+          python -m pip install -r requirements-dev.txt -r templates/course/requirements.txt
+          for req in courses/*/requirements.txt; do python -m pip install -r "$req"; done
+      - run: python -m unittest discover -s tests -v
+      - name: Run every notebook in courses/
+        run: python tools/check_courses.py --run
+      - name: Generate a course and lesson from the templates and run them
+        run: python tools/check_courses.py --template --run
+      - name: Running the checks leaves no tracked file changed
+        run: git status --porcelain && test -z "$(git status --porcelain)"
