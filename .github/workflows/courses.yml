@@ -1,0 +1,24 @@
+name: Course checks
+on:
+  pull_request:
+    paths: ["courses/**", "tools/**", "tests/**", ".github/workflows/courses.yml"]
+  push:
+    branches: [main]
+    paths: ["courses/**", "tools/**", "tests/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: python tools/check_courses.py
+      - name: Run the template notebook
+        run: |
+          pip install -r courses/_template/requirements.txt
+          python tools/check_courses.py --run --only _template

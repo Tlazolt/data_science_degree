@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# the template's figures are rebuilt every run; a real course commits its own
+courses/_template/figures/
