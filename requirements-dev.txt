@@ -1,0 +1,5 @@
+# Tools for running notebooks from the command line (tools/check_courses.py --run).
+# Lesson packages are in each course's requirements.txt.
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.4.0

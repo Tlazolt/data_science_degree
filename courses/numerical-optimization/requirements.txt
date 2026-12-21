@@ -1,0 +1,4 @@
+# Packages the lessons import, pinned for local runs. In Colab, the setup cell
+# installs only what is missing and keeps Colab's own versions of the rest.
+numpy==2.5.5
+matplotlib==3.11.2
