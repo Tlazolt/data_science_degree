@@ -1,0 +1,53 @@
+---
+title: "{{lesson_title}}"
+dek: "One plain sentence on what this is about, 120 characters at most."
+date: 2027-01-01
+draft: true
+status: draft
+rating: slop
+topics: []
+regions: []
+format: html
+---
+
+<!--
+A publication-ready article drafted from this lesson, for a general reader.
+Quarto renders it as it is (`quarto render article.qmd`); `draft: true` keeps
+it out of any listing until editorial review. The dek, status, rating, topics
+and regions fields match Smoking Mirror's Articles collection, so the text can
+move there after review.
+
+Rules: every number comes from a cell in lesson.ipynb. Every claim that isn't
+from the notebook has a source. No invented figures presented as real ones.
+-->
+
+## The short version
+
+Two or three sentences: what question, what was done, what came out, and how
+sure we can be.
+
+## Terms used, in plain English
+
+- **Term:** one or two plain sentences on what it means here.
+
+## The question
+
+Why anyone would care, in the reader's terms.
+
+## What I did
+
+The method in words, with one figure from `figures/`.
+
+## What came out
+
+The result, with the number and what it means. Then what it doesn't show.
+
+## How this was made
+
+Data: where it came from, its licence and its limits (see the course's
+`data/SOURCES.md`). Code: `lesson.ipynb` in this folder, which reruns from a
+clean checkout. What was not done.
+
+## Sources
+
+1. Author, *Title*, publisher, year. Link.

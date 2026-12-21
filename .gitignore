@@ -1,5 +1,10 @@
 .venv/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
-# the template's figures are rebuilt every run; a real course commits its own
-courses/_template/figures/
+# figures are rebuilt by running a lesson; commit one only when an article uses it
+courses/*/lessons/*/figures/
+# university-assigned coursework stays local and out of this public repository
+courses/*/coursework/
+# partial downloads from coursekit.fetch_checked
+*.part
